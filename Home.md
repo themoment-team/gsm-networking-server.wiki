@@ -1,1 +1,1 @@
-Welcome to the GSM-Networking-server wiki!
+# 문제 해결 사례
