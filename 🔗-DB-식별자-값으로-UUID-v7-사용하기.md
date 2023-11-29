@@ -13,9 +13,9 @@ order by basechat2_.create_at desc,
 `create_at`는 시간 순이며 변경되지 않습니다.   
 `chat_id`도 시간 순으로 순차적으로 추가되며 변경하지 않습니다.
 
-그러나 MySQL에서는 A, B 레코드가 있을 때,  A가 B보다 `create_at`이 크면 `chat_id`도 크다는 걸 모릅니다(어플리케이션 단에서 정한 규칙이므로).
-현재 인덱스가 `basechat_idx(room_id, create_at, chat_id)`인데, `room_id`까지만 유효하고 중간에 `create_at`가 없어서 처리가 안됩니다.
-그래서 room의 모든 chat을 index full scan하게 됩니다.
+그러나 MySQL에서는 A, B 레코드가 있을 때,  A가 B보다 `create_at`이 크면 `chat_id`도 크다는 걸 모릅니다(어플리케이션 단에서 정한 규칙이므로).   
+현재 인덱스가 `basechat_idx(room_id, create_at, chat_id)`인데, `room_id`까지만 유효하고 중간에 `create_at`가 없어서 처리가 되지않습니다.    
+그래서 room의 모든 chat을 index full scan하게 됩니다.    
 
 #### 쿼리 테스트 시 상태
 - user 100명
