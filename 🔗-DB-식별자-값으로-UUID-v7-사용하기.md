@@ -23,7 +23,7 @@ order by basechat2_.create_at desc,
 - roomuser 100 개
 - chat 100000 개 = 한 방당 500개
 
-#### 왜 문제일까요?
+#### 왜 문제일까?
 index full scan = 테이블 데이터가 늘어날 수록 읽는 량이 증가 -> 성능 감소
 
 #### 원인
